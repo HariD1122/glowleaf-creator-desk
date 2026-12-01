@@ -27,6 +27,9 @@ Creator outreach for Glowleaf (Mesa T2 mid-term build). The brand manager upload
 - Timers are per invitation (default 45 min reminder, 90 min close, close-out +15 min).
 - Concluded campaigns are deleted 14 days after closing (pg_cron).
 
+## Component map
+One-page map of who does what, which app does each step, and where the AI stops and fixed code decides: [PDF](docs/Glowleaf-Creator-Desk_Components-Map_Harikrishnan.pdf) · [editable HTML](docs/component-map.html) · [preview](docs/component-map-preview.png).
+
 ## Gemini model
 `GEMINI_MODEL` is optional (default `gemini-2.5-flash`). If Google retires the configured model, `lib/gemini.ts` lists the available models and switches to the newest `gemini-<n>-flash`, so replies keep being read instead of all going to the manager.
 

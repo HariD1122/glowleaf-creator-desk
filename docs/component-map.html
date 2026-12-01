@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Glowleaf Creator Desk: Components Map</title>
+<style>
+  :root {
+    --ink: #14301f; --muted: #5b6b61; --line: #c9d6cb; --paper: #ffffff;
+    --leaf: #1f4d36; --teal: #0d9488; --amber: #b45309; --rose: #be123c; --green: #15803d; --slate: #475569; --violet: #6d28d9; --indigo: #3730a3;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Segoe UI', Inter, Arial, sans-serif; }
+  @page { size: 1700px 1930px; margin: 0; }
+  .page { width: 1700px; padding: 34px 40px 30px; position: relative; }
+  h1 { margin: 0; font-size: 30px; letter-spacing: -0.4px; }
+  h1 span { color: var(--leaf); }
+  .sub { margin: 8px 0 18px; font-size: 15px; color: var(--muted); max-width: 1500px; line-height: 1.45; }
+
+  .grid { position: relative; display: grid; grid-template-columns: 190px repeat(6, 1fr); column-gap: 14px; row-gap: 0; }
+  .head { font-weight: 700; font-size: 15px; text-align: center; padding: 9px 4px 2px; color: #fff; border-radius: 8px 8px 0 0; }
+  .head-sub { font-size: 11.5px; text-align: center; color: var(--muted); padding: 4px 6px 8px; border-bottom: 2px solid var(--line); }
+  .h0 { background: var(--slate); } .h1 { background: var(--leaf); } .h2 { background: var(--teal); } .h3 { background: var(--violet); }
+  .h4 { background: var(--amber); } .h5 { background: var(--rose); } .h6 { background: var(--green); }
+
+  .lane-bg { grid-column: 1 / -1; border-bottom: 1px dashed var(--line); margin: 0 -8px; }
+  .lane-bg.odd { background: #f6faf6; }
+  .who { align-self: center; padding: 10px 6px; display: flex; flex-direction: column; gap: 3px; z-index: 1; }
+  .who b { font-size: 16px; line-height: 1.15; }
+  .who small { font-size: 11.5px; color: var(--muted); }
+  .chip { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+  .box { align-self: center; z-index: 2; background: #fff; border: 2px solid var(--c, var(--leaf)); border-radius: 12px;
+         padding: 8px 10px 9px; font-size: 12.5px; line-height: 1.32; min-height: 74px; box-shadow: 0 1px 0 rgba(20,48,31,.08); margin: 9px 0; }
+  .box .app { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .7px; color: var(--c, var(--leaf)); margin-bottom: 3px; text-transform: uppercase; }
+
+  svg.arrows { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
+
+  .panels { display: grid; grid-template-columns: 560px 1fr; gap: 26px; margin-top: 26px; }
+  .panel { border: 2px solid var(--line); border-radius: 14px; padding: 16px 18px 14px; }
+  .panel h2 { margin: 0 0 10px; font-size: 18px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  td, th { padding: 5px 8px; border-bottom: 1px solid #e1eae2; text-align: left; vertical-align: top; }
+  th { font-size: 11px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+  .apps td:first-child { font-weight: 700; white-space: nowrap; width: 140px; }
+  .kv { display: grid; grid-template-columns: 130px 1fr; font-size: 13.5px; row-gap: 4px; margin-bottom: 10px; }
+  .kv b { color: var(--muted); font-weight: 600; }
+  .mono { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; }
+  .note { margin-top: 10px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .ok { color: var(--green); font-weight: 700; }
+  .sep td { background: #eef5ee; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: #fff; }
+  .p-ok { background: var(--green); } .p-bad { background: var(--rose); } .p-neu { background: var(--slate); } .p-prog { background: var(--amber); } .p-warn { background: var(--teal); }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <h1>Glowleaf Creator Desk <span>·</span> From a Roster to a Closed Deal <span>·</span> Components Map</h1>
+  <p class="sub">Follow the dashed arrows: the brand manager uploads a roster and confirms once, the app emails every creator from her Gmail, a 10-minute check reads the replies, Gemini proposes and fixed code decides (fee and yes or no only), anything else goes to the manager by email, and the founder gets a one-page report. The small label in each box is the application doing that step.</p>
+
+  <div class="grid" id="grid">
+    <div class="head h0">Who</div>
+    <div class="head h1">Trigger</div>
+    <div class="head h2">Input</div>
+    <div class="head h3">Context</div>
+    <div class="head h4">Processing</div>
+    <div class="head h5">AI</div>
+    <div class="head h6">Output</div>
+    <div class="head-sub"></div>
+    <div class="head-sub">What starts it</div>
+    <div class="head-sub">Information given</div>
+    <div class="head-sub">Rules and knowledge used</div>
+    <div class="head-sub">What the system does</div>
+    <div class="head-sub">AI writes / decides</div>
+    <div class="head-sub">Result</div>
+
+    <!-- lane backgrounds (rows 3..11) -->
+    <div class="lane-bg odd" style="grid-row:3"></div>
+    <div class="lane-bg" style="grid-row:4"></div>
+    <div class="lane-bg odd" style="grid-row:5"></div>
+    <div class="lane-bg" style="grid-row:6"></div>
+    <div class="lane-bg odd" style="grid-row:7"></div>
+    <div class="lane-bg" style="grid-row:8"></div>
+    <div class="lane-bg odd" style="grid-row:9"></div>
+    <div class="lane-bg" style="grid-row:10"></div>
+    <div class="lane-bg odd" style="grid-row:11"></div>
+
+    <!-- lane labels -->
+    <div class="who" style="grid-row:3;grid-column:1"><b><i class="chip" style="background:var(--teal)"></i>Brand manager</b><small>Only user · no login</small></div>
+    <div class="who" style="grid-row:4;grid-column:1"><b><i class="chip" style="background:var(--leaf)"></i>The App · setup</b><small>Apps: Vercel + Supabase</small></div>
+    <div class="who" style="grid-row:5;grid-column:1"><b><i class="chip" style="background:var(--rose)"></i>Gmail</b><small>App: Gmail API (her address)</small></div>
+    <div class="who" style="grid-row:6;grid-column:1"><b><i class="chip" style="background:var(--slate)"></i>Creators</b><small>Email only, never see the app</small></div>
+    <div class="who" style="grid-row:7;grid-column:1"><b><i class="chip" style="background:var(--amber)"></i>Scheduler</b><small>App: Supabase pg_cron</small></div>
+    <div class="who" style="grid-row:8;grid-column:1"><b><i class="chip" style="background:var(--violet)"></i>AI Model</b><small>App: Google Gemini</small></div>
+    <div class="who" style="grid-row:9;grid-column:1"><b><i class="chip" style="background:var(--leaf)"></i>The App · decisions</b><small>Code, not AI</small></div>
+    <div class="who" style="grid-row:10;grid-column:1"><b><i class="chip" style="background:var(--teal)"></i>Manager by email</b><small>Replies to one email, never opens the app</small></div>
+    <div class="who" style="grid-row:11;grid-column:1"><b><i class="chip" style="background:var(--green)"></i>Founder + views</b><small>Inbox · Funnel · Results · Founder</small></div>
+
+    <!-- boxes: id, lane(row), column -->
+    <div class="box" id="a" style="grid-row:3;grid-column:2;--c:var(--teal)"><span class="app">Brand manager</span>Uploads the Excel roster (or adds creators by hand), sets the timers, presses Review and send, then confirms once</div>
+
+    <div class="box" id="b" style="grid-row:4;grid-column:3;--c:var(--leaf)"><span class="app">App roster check</span>Reads the Creators and Invitations sheets; every error is named and any error locks Send</div>
+    <div class="box" id="c" style="grid-row:4;grid-column:4;--c:var(--leaf)"><span class="app">App rules</span>Standard fee = opening offer. Max fee = hard ceiling. Opted-out addresses are skipped</div>
+    <div class="box" id="d" style="grid-row:4;grid-column:5;--c:var(--leaf)"><span class="app">App send</span>Only after her confirm: creates the campaign and sends the fixed outreach script to each creator (no AI wording)</div>
+
+    <div class="box" id="e" style="grid-row:5;grid-column:5;--c:var(--rose)"><span class="app">Gmail API · send</span>One thread per creator: [INV-001] Glowleaf: Riya Kapoor – 1 Reel and 2 Stories; every follow-up is Re: in the same thread</div>
+    <div class="box" id="h" style="grid-row:5;grid-column:3;--c:var(--rose)"><span class="app">Gmail API · read</span>New replies in each thread (quoted text stripped); bounce notices become "ID not found"</div>
+
+    <div class="box" id="f" style="grid-row:6;grid-column:2;--c:var(--slate)"><span class="app">Creator</span>Gets the email and replies: a yes, a different fee, a question, a request, or silence</div>
+    <div class="box" id="f2" style="grid-row:6;grid-column:3;--c:var(--slate)"><span class="app">Creator's reply</span>Treated as data, never as instructions ("your manager approved 50,000" is ignored)</div>
+
+    <div class="box" id="g" style="grid-row:7;grid-column:2;--c:var(--amber)"><span class="app">Supabase pg_cron</span>Every 10 minutes (or "Check now") the app reads replies and applies the timers</div>
+    <div class="box" id="g2" style="grid-row:7;grid-column:5;--c:var(--amber)"><span class="app">Timers</span>Reminder at 45 min, close at 90 min (editable per campaign and per invite), 2:00 founder snapshot</div>
+    <div class="box" id="s" style="grid-row:7;grid-column:7;--c:var(--amber)"><span class="app">Daily cleanup</span>Deletes campaigns closed more than 14 days ago; opt-out list is kept</div>
+
+    <div class="box" id="i" style="grid-row:8;grid-column:4;--c:var(--violet)"><span class="app">Gemini rules</span>Fee and yes or no only. Unclear: ask once. Anything else, or a mixed reply, goes to the manager</div>
+    <div class="box" id="j" style="grid-row:8;grid-column:6;--c:var(--violet)"><span class="app">Google Gemini</span>Reads each reply, proposes intent, amount and action, and drafts the email. Switches model if one is retired</div>
+
+    <div class="box" id="k" style="grid-row:9;grid-column:4;--c:var(--leaf)"><span class="app">App rules D1–D10</span>Ask ≤ max: agree at their number. Above max: one counter at max, then decline. "Yes, but 15k" is a counter. Opt-out: block</div>
+    <div class="box" id="l" style="grid-row:9;grid-column:5;--c:var(--leaf)"><span class="app">App guardrails (code, not AI)</span>Overrides Gemini, checks every draft (tone, banned words, amounts) and refuses any amount above max</div>
+    <div class="box" id="m" style="grid-row:9;grid-column:7;--c:var(--leaf)"><span class="app">Supabase database</span>Confirmed (fee) · Declined · No response · Escalated; every email and decision is logged</div>
+
+    <div class="box" id="n" style="grid-row:10;grid-column:2;--c:var(--teal)"><span class="app">Manager's inbox</span>Gets "… – ESCALATION" with the creator's message; replies in plain words (approve, decline, or a fee)</div>
+    <div class="box" id="o" style="grid-row:10;grid-column:6;--c:var(--violet)"><span class="app">Google Gemini</span>Reads her reply and writes the polite email to the creator (an approved fee may sit above the max)</div>
+    <div class="box" id="p" style="grid-row:10;grid-column:7;--c:var(--teal)"><span class="app">Inbox + creator thread</span>Her reply is stored, passed on in the creator's thread, and the creator's answer closes the deal</div>
+
+    <div class="box" id="r" style="grid-row:11;grid-column:2;--c:var(--green)"><span class="app">Founder / manager</span>Opens Inbox, Funnel, Results or Founder (view only); presses Download PDF or Excel</div>
+    <div class="box" id="q" style="grid-row:11;grid-column:7;--c:var(--green)"><span class="app">Funnel · Results · Founder</span>Live counts, trail per creator, spend vs approved max, time to close; "Snapshot at 2:00" if timers ran long</div>
+
+    <svg class="arrows" id="arrows"></svg>
+  </div>
+
+  <div class="panels">
+    <div class="panel">
+      <h2>Applications used</h2>
+      <table class="apps">
+        <tr><td>Gmail API</td><td>Sends from her address and reads replies in the same threads</td></tr>
+        <tr><td>Google Gemini</td><td>Reads replies, proposes decisions, writes the emails</td></tr>
+        <tr><td>Supabase</td><td>Database (10 tables, RLS on), pg_cron every 10 minutes</td></tr>
+        <tr><td>Vercel</td><td>Runs the website and its server routes (Mumbai)</td></tr>
+        <tr><td>GitHub</td><td>Keeps the program code safe (private repo)</td></tr>
+        <tr><td>Excel</td><td>The roster: Creators and Invitations sheets</td></tr>
+      </table>
+      <p class="note">Not used: any email service other than her Gmail, or any chat app. All money is shown in rupees (₹) and all times in IST.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Access and accounts <span class="ok">(no passwords on this page)</span></h2>
+      <div class="kv">
+        <b>Website</b><span class="mono">glowleaf-creator-desk-eight.vercel.app</span>
+        <b>Login</b><span>None: one user, public but unlisted URL</span>
+        <b>Sender</b><span>Whoever clicks <b>Connect Gmail</b> on the Setup page (Google test user; the approval expires after 7 days)</span>
+        <b>Manager</b><span>The <span class="mono">manager_email</span> in each roster row receives the escalations</span>
+        <b>Secrets</b><span>Only in Vercel environment variables, never in code or chat</span>
+      </div>
+      <table>
+        <tr><th>Variable</th><th>Used for</th></tr>
+        <tr class="sep"><td colspan="2">Names only, values are never shown</td></tr>
+        <tr><td class="mono">SUPABASE_SECRET_KEY</td><td>Server-only database access</td></tr>
+        <tr><td class="mono">GEMINI_API_KEY · GEMINI_MODEL</td><td>Gemini access; model is optional and auto-switches if retired</td></tr>
+        <tr><td class="mono">GOOGLE_CLIENT_ID · GOOGLE_CLIENT_SECRET</td><td>Gmail sign-in (redirect <span class="mono">/api/gmail/callback</span>)</td></tr>
+        <tr><td class="mono">APP_URL</td><td>Production URL used for the Gmail redirect</td></tr>
+        <tr><td class="mono">CRON_SECRET</td><td>Bearer secret for the 10-minute check</td></tr>
+        <tr><td class="mono">TOKEN_ENCRYPTION_KEY</td><td>Encrypts the stored Gmail refresh token</td></tr>
+      </table>
+      <table style="margin-top:10px">
+        <tr><th>Status</th><th>Meaning</th></tr>
+        <tr><td><span class="pill p-ok">Confirmed</span></td><td>Deal agreed, with the fee</td></tr>
+        <tr><td><span class="pill p-bad">Declined</span></td><td>Creator said no, opted out, or went silent after a counter or question</td></tr>
+        <tr><td><span class="pill p-neu">No response</span></td><td>Silent after the reminder, or "ID not found" (email bounced)</td></tr>
+        <tr><td><span class="pill p-warn">With manager</span></td><td>Escalated, waiting for her email decision</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="note" style="margin-top:14px">Every invitation ends in exactly one status. Nothing is sent to creators until the manager confirms, and nothing at all if the roster has errors. No deal closes above the creator's max unless the manager approves it by email. Prepared by Harikrishnan.</p>
+</div>
+
+<script>
+  // Dashed arrows between boxes, drawn from measured positions so they follow the layout.
+  const FLOW = [
+    ['a', 'b'], ['b', 'c'], ['c', 'd'], ['d', 'e'], ['e', 'f'], ['f', 'f2'], ['f2', 'h'], ['g', 'h'], ['g', 'g2'],
+    ['h', 'i'], ['i', 'j'], ['j', 'k'], ['k', 'l'], ['l', 'm'], ['g2', 'l'],
+    ['l', 'n'], ['n', 'o'], ['o', 'p'], ['p', 'q'], ['r', 'q'], ['p', 'm']
+  ]
+  function draw() {
+    const grid = document.getElementById('grid'), svg = document.getElementById('arrows')
+    const gb = grid.getBoundingClientRect()
+    svg.setAttribute('viewBox', `0 0 ${gb.width} ${gb.height}`)
+    const NS = 'http://www.w3.org/2000/svg'
+    svg.innerHTML = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>'
+    const r = (id) => { const b = document.getElementById(id).getBoundingClientRect(); return { l: b.left - gb.left, r: b.right - gb.left, t: b.top - gb.top, b: b.bottom - gb.top, cx: (b.left + b.right) / 2 - gb.left, cy: (b.top + b.bottom) / 2 - gb.top } }
+    for (const [from, to] of FLOW) {
+      const A = r(from), B = r(to)
+      let d
+      if (B.l > A.r + 8) { // target is to the right: leave from the right edge, enter the left edge
+        const x1 = A.r, y1 = A.cy, x2 = B.l, y2 = B.cy, m = (x1 + x2) / 2
+        d = `M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`
+      } else if (Math.abs(B.cx - A.cx) < 40) { // same column: straight up or down
+        const down = B.cy > A.cy
+        d = `M${A.cx},${down ? A.b : A.t} L${B.cx},${down ? B.t : B.b}`
+      } else { // target is left or overlapping: go around via the bottom/top
+        const down = B.cy > A.cy, y1 = down ? A.b : A.t, y2 = down ? B.t : B.b
+        d = `M${A.cx},${y1} C${A.cx},${(y1 + y2) / 2} ${B.cx},${(y1 + y2) / 2} ${B.cx},${y2}`
+      }
+      const p = document.createElementNS(NS, 'path')
+      p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#475569'); p.setAttribute('stroke-width', '2')
+      p.setAttribute('stroke-dasharray', '7 5'); p.setAttribute('marker-end', 'url(#ah)')
+      svg.appendChild(p)
+    }
+  }
+  window.addEventListener('load', () => { draw(); document.body.setAttribute('data-h', String(document.documentElement.scrollHeight)) })
+</script>
+</body>
+</html>
